@@ -1,89 +1,35 @@
-import React from 'react';
-import styled, { css } from 'styled-components';
-import { theme } from '../../theme';
+import styled from 'styled-components';
+import { ButtonProps } from './Button.types';
 
-export interface ButtonProps {
-  label: string;
-  variant?: 'primary' | 'secondary';
-  href?: string;
-  disabled?: boolean;
-  onClick?: () => void;
-}
+const StyledButton = styled.button<{ $backgroundColor: string; $disabled: boolean }>`
+  background-color: ${(props) => (props.$disabled ? '#cccccc' : props.$backgroundColor)};
+  color: ${(props) => (props.$disabled ? '#666666' : '#ffffff')};
+  cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
 
-interface StyleProps {
-  $variant: 'primary' | 'secondary';
-  $disabled: boolean;
-}
-
-const buttonStyles = css<StyleProps>`
-  display: inline-block;
-  padding: 10px 22px;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: 2px solid ${({ $disabled }) => ($disabled ? theme.disabledBg : theme.primary)};
-  background-color: ${({ $variant, $disabled }) =>
-    $disabled
-      ? theme.disabledBg
-      : $variant === 'primary'
-        ? theme.primary
-        : 'transparent'};
-  color: ${({ $variant, $disabled }) =>
-    $disabled ? theme.disabledText : $variant === 'primary' ? '#ffffff' : theme.primary};
-  cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};
-  transition: background-color 0.2s ease;
-
-  &:hover {
-    background-color: ${({ $variant, $disabled }) =>
-      $disabled
-        ? theme.disabledBg
-        : $variant === 'primary'
-          ? theme.primaryDark
-          : '#eff6ff'};
+  @media (max-width: 600px) {
+    width: 100%;
+    font-size: 14px;
   }
 `;
 
-const StyledButton = styled.button<StyleProps>`
-  ${buttonStyles}
-`;
-
-const StyledLink = styled.a<StyleProps>`
-  ${buttonStyles}
-`;
-
-export const Button: React.FC<ButtonProps> = ({
-  label,
-  variant = 'primary',
-  href,
+export const Button = ({
+  label = 'Click me',
+  backgroundColor = '#1976d2',
   disabled = false,
   onClick,
-}) => {
-  if (href && !disabled) {
-    return (
-      <StyledLink
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        $variant={variant}
-        $disabled={false}
-      >
-        {label}
-      </StyledLink>
-    );
-  }
-
+}: ButtonProps) => {
   return (
     <StyledButton
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      $variant={variant}
+      $backgroundColor={backgroundColor}
       $disabled={disabled}
+      disabled={disabled}
+      onClick={onClick}
     >
       {label}
     </StyledButton>
   );
 };
-
-export default Button;

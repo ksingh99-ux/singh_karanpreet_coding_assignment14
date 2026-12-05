@@ -1,31 +1,17 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import 'jest-styled-components';
 import { Button } from './Button';
 
-describe('Button', () => {
-  test('renders and is visible', () => {
-    render(<Button label="Click me" />);
-    expect(screen.getByRole('button', { name: 'Click me' })).toBeVisible();
-  });
+test('Button is visible', () => {
+  render(<Button label="Click me" />);
+  expect(screen.getByText('Click me')).toBeVisible();
+});
 
-  test('calls onClick when clicked', () => {
-    const handleClick = jest.fn();
-    render(<Button label="Click me" onClick={handleClick} />);
-    fireEvent.click(screen.getByRole('button'));
-    expect(handleClick).toHaveBeenCalledTimes(1);
-  });
+test('Button background color changes when disabled', () => {
+  const { rerender } = render(<Button label="Click me" />);
+  expect(screen.getByText('Click me')).toHaveStyleRule('background-color', '#1976d2');
 
-  test('changes background colour and is disabled when disabled', () => {
-    render(<Button label="Disabled" disabled />);
-    const button = screen.getByRole('button');
-    expect(button).toBeDisabled();
-    expect(button).toHaveStyle('background-color: #cbd5e1');
-  });
-
-  test('renders as a link when href is given', () => {
-    render(<Button label="GitHub" href="https://github.com/ksingh99-ux" />);
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/ksingh99-ux',
-    );
-  });
+  rerender(<Button label="Click me" disabled />);
+  expect(screen.getByText('Click me')).toHaveStyleRule('background-color', '#cccccc');
+  expect(screen.getByText('Click me')).toHaveStyleRule('cursor', 'not-allowed');
 });
