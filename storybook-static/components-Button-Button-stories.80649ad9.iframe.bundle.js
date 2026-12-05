@@ -1,0 +1,15 @@
+"use strict";(Array.isArray(globalThis.webpackChunksingh_karanpreet_coding_assignment14)?globalThis.webpackChunksingh_karanpreet_coding_assignment14:globalThis.webpackChunksingh_karanpreet_coding_assignment14=[]).push([[721],{"./src/components/Button/Button.stories.tsx"(__unused_webpack_module,__webpack_exports__,__webpack_require__){__webpack_require__.r(__webpack_exports__),__webpack_require__.d(__webpack_exports__,{CustomColour:()=>CustomColour,Default:()=>Default,Disabled:()=>Disabled,__namedExportsOrder:()=>__namedExportsOrder,default:()=>Button_stories});var styled_components_browser_esm=__webpack_require__("./node_modules/styled-components/dist/styled-components.browser.esm.js"),jsx_runtime=__webpack_require__("./node_modules/react/jsx-runtime.js");const StyledButton=styled_components_browser_esm.Ay.button`
+  background-color: ${props=>props.$disabled?"#cccccc":props.$backgroundColor};
+  color: ${props=>props.$disabled?"#666666":"#ffffff"};
+  cursor: ${props=>props.$disabled?"not-allowed":"pointer"};
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+
+  @media (max-width: 600px) {
+    width: 100%;
+    font-size: 14px;
+  }
+`,Button=({label="Click me",backgroundColor="#1976d2",disabled=!1,onClick})=>(0,jsx_runtime.jsx)(StyledButton,{$backgroundColor:backgroundColor,$disabled:disabled,disabled,onClick,children:label});Button.__docgenInfo={description:"",methods:[],displayName:"Button",props:{label:{required:!1,tsType:{name:"string"},description:"",defaultValue:{value:"'Click me'",computed:!1}},backgroundColor:{required:!1,tsType:{name:"string"},description:"",defaultValue:{value:"'#1976d2'",computed:!1}},disabled:{required:!1,tsType:{name:"boolean"},description:"",defaultValue:{value:"false",computed:!1}},onClick:{required:!1,tsType:{name:"signature",type:"function",raw:"() => void",signature:{arguments:[],return:{name:"void"}}},description:""}}};const Button_stories={title:"Components/Button",component:Button,tags:["autodocs"],argTypes:{backgroundColor:{control:"color"}}},Default={args:{label:"Click me"}},CustomColour={args:{label:"Green Button",backgroundColor:"#2e7d32"}},Disabled={args:{label:"Disabled",disabled:!0}},__namedExportsOrder=["Default","CustomColour","Disabled"];Default.parameters={...Default.parameters,docs:{...Default.parameters?.docs,source:{originalSource:"{\n  args: {\n    label: 'Click me'\n  }\n}",...Default.parameters?.docs?.source}}},CustomColour.parameters={...CustomColour.parameters,docs:{...CustomColour.parameters?.docs,source:{originalSource:"{\n  args: {\n    label: 'Green Button',\n    backgroundColor: '#2e7d32'\n  }\n}",...CustomColour.parameters?.docs?.source}}},Disabled.parameters={...Disabled.parameters,docs:{...Disabled.parameters?.docs,source:{originalSource:"{\n  args: {\n    label: 'Disabled',\n    disabled: true\n  }\n}",...Disabled.parameters?.docs?.source}}}}}]);
+//# sourceMappingURL=components-Button-Button-stories.80649ad9.iframe.bundle.js.map
