@@ -37,3 +37,14 @@ jobs:
 
       - name: Build Storybook
         run: npm run build-storybook
+
+      - name: Build Docker image
+        run: docker build -t singh_karanpreet_coding_assignment14 .
+
+      - name: Run container and check the site on port 5575
+        run: |
+          docker run -d -p 5575:5575 --name singh_karanpreet_coding_assignment14 singh_karanpreet_coding_assignment14
+          sleep 5
+          docker ps
+          curl --fail http://localhost:5575
+          curl --fail http://localhost:5575/work

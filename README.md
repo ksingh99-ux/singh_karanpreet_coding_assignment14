@@ -1,46 +1,95 @@
-# Getting Started with Create React App
+# My Portfolio Website - Coding Assignment 14
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Hi! I'm Karanpreet Singh, a Full Stack Web Development student at RRC Polytech.
 
-## Available Scripts
+This is my portfolio website. It shows the projects I've built in my program so far. I built it with React, using the components from my UI Garden component library (Assignments 12 and 13). The site runs inside a Docker container at **http://localhost:5575**.
 
-In the project directory, you can run:
+## What you need
 
-### `npm start`
+- **Git**: https://git-scm.com/downloads
+- **Docker Desktop**: https://www.docker.com/products/docker-desktop
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Open Docker Desktop and wait until it says **"Engine running"** before you start.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## How to run the site
 
-### `npm test`
+**1. Download the project**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+git clone https://github.com/ksingh99-ux/singh_karanpreet_coding_assignment14.git
+cd singh_karanpreet_coding_assignment14
+```
 
-### `npm run build`
+**2. Build the Docker image**
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+docker build -t singh_karanpreet_coding_assignment14 .
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+This takes a few minutes the first time. It installs everything, makes a production build of the React app, and puts it in an Nginx web server.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**3. Start the container**
 
-### `npm run eject`
+```bash
+docker run -d -p 5575:5575 --name singh_karanpreet_coding_assignment14 singh_karanpreet_coding_assignment14
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+**4. Open the site**
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Go to **http://localhost:5575** (or http://127.0.0.1:5575) in your browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+That's it!
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## If something goes wrong
 
-## Learn More
+- **"Container name is already in use"**: remove the old one, then run step 3 again:
+  ```bash
+  docker rm -f singh_karanpreet_coding_assignment14
+  ```
+- **Check if it's running:** `docker ps`
+- **Stop it:** `docker stop singh_karanpreet_coding_assignment14`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Container details
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Container name: `singh_karanpreet_coding_assignment14`
+- Site files are in the working folder: `/singh_karanpreet_final_site`
+- Port: `5575`
+
+Note: the rubric mentions port 8083, but the assignment instructions say 5575, so I used 5575.
+
+## What's on the site
+
+- **Home**: basic information about me
+- **Work**: my projects, each with a title, description, image, link and tech list. You can filter them by technology.
+- **Skills**: a description, the languages and frameworks I use, and my tools
+- **Resources**: websites that helped me learn, with a picture, summary and link
+- **Developer Setup**: my VS Code setup, terminal setup and favourite editor font
+
+## Running it without Docker (for development)
+
+You need Node.js (https://nodejs.org) for this.
+
+```bash
+npm install
+npm start
+```
+
+The site opens at http://localhost:3000.
+
+To see my components in Storybook:
+
+```bash
+npm run storybook
+```
+
+Storybook opens at http://localhost:6006.
+
+## Tools I used
+
+- **Create React App + TypeScript**: to build the site
+- **My component library**: Button, Card, Table, Dropdown, RadioButton, HeroImage, Img, Label, Text and more, from Assignments 12 and 13. I added a link and tech list to the Card, and made a new NavBar.
+- **Storybook**: to show and test each component on its own
+- **ESLint and Prettier**: to keep the code clean and formatted
+- **Husky**: runs lint, format check and tests before every commit, so broken code can't be committed
+- **GitHub Actions**: on every push it checks formatting, lint, runs the tests, builds the app and Storybook, and builds and tests the Docker container. You can see the results in the **Actions** tab on GitHub.
+- **Docker + Nginx**: to package the production build and serve it on port 5575
