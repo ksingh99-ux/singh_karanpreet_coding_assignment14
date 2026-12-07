@@ -4,4 +4,7 @@ export interface CardProps {
   imageUrl?: string;
   backgroundColor?: string;
   disabled?: boolean;
+  link?: string;
+  linkText?: string;
+  tags?: string[];
 }

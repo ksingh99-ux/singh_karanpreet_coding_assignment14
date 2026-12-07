@@ -11,3 +11,4 @@ export * from './RadioButton';
 export * from './Img';
 export * from './HeroImage';
 export * from './Card';
+export * from './NavBar';
